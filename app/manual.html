@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立案ツールの用語集とマニュアル</title>
+<style>
+  :root { --fg:#1d2433; --mut:#5b6577; --line:#d9dee8; --bg:#f6f7fa; --acc:#2456c8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.8 system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif; color:var(--fg); background:var(--bg); }
+  header, main { max-width:900px; margin:0 auto; padding:0 24px; }
+  header { padding-top:20px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:0 0 10px; }
+  h3 { font-size:15px; margin:22px 0 6px; }
+  a { color:var(--acc); }
+  article { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 22px; margin:16px 0; }
+  nav.toc { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 22px; margin:14px 0; font-size:14px; }
+  nav.toc a { margin-right:14px; white-space:nowrap; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#f3f5f9; font-weight:600; white-space:nowrap; }
+  td:first-child { white-space:nowrap; font-weight:600; }
+  code { background:#f3f5f9; padding:0 4px; border-radius:4px; font-size:13px; }
+  pre { background:#f3f5f9; border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13px; line-height:1.7; overflow-x:auto; }
+  .note { font-size:13px; color:var(--mut); }
+  .box { border-left:3px solid var(--acc); background:#f0f5ff; padding:8px 12px; margin:10px 0; font-size:14px; }
+  :target { scroll-margin-top:12px; }
+  tr:target td, tr:target th, h3:target { background:#fff6d6; }
+</style>
+</head>
+<body>
+<header>
+  <h1>立案ツールの用語集とマニュアル</h1>
+  <p class="note"><a href="index.html">← 立案ツールに戻る</a>　規則 v2.3 に対応。規則そのものは変えず、ツールの画面に出てくる言葉の意味を説明するページです。正本は <code>docs/protein_architecture_procedure.md</code>（手順書）と <code>docs/design_system/v2/vocabulary_v2.md</code>（語彙の定義）です。</p>
+</header>
+<main>
+<nav class="toc">
+  <a href="#overview">1. このツールが答える問い</a>
+  <a href="#steps">2. 画面の番号と「Step」</a>
+  <a href="#inputs">3. 入力の項目</a>
+  <a href="#off">4. OFF 要素（C×D）</a>
+  <a href="#a">5. 機能部品（A）</a>
+  <a href="#e">6. 設計目標の種類（E）</a>
+  <a href="#parts">7. 必要な部品の種類</a>
+  <a href="#memo">8. 立案メモと結果の読み方</a>
+  <a href="#example">9. 使用例</a>
+</nav>
+
+<article id="overview">
+  <h2>1. このツールが答える問い</h2>
+  <p>望む機能が決まっているとき、それを分子として作るには、どんな部品を、どんな仕組みで組めばよいか。このツールは、その候補を出します。出す内容は次の3つです。</p>
+  <table>
+    <tr><th>A</th><td>機能を担う部品の種類（抗体の断片、サイトカイン、酵素など）。すべての分子で決めます。</td></tr>
+    <tr><th>OFF 要素（C×D）</th><td>機能を普段は止めておき、入力で解除する仕組み。条件付きで作動する分子だけが対象です。</td></tr>
+    <tr><th>E</th><td>OFF 要素を作るとき、調整すべき量の種類。値は決まりません。</td></tr>
+  </table>
+  <p>常に作動する分子（Gate が Direct）には、止める仕組みが要りません。そのときは A だけが出ます。</p>
+  <div class="box">ツールが決めないもの: 設計目標の<b>値</b>、分子の形式（B）、探索の方法（F）、検証の方法（G）。候補が複数あるときに、どれを選ぶかも設計者の判断です。</div>
+</article>
+
+<article id="steps">
+  <h2>2. 画面の番号と「Step」</h2>
+  <p>画面には、番号が2種類出てきます。</p>
+  <table>
+    <tr><th>右側の見出し<br>「1.」〜「5.」</th><td>結果の並び順です。1 は判断の手順、2 は OFF 要素の候補、3 は機能部品（A）、4 は設計目標の種類（E）、5 は必要な部品の種類です。Direct のときは OFF 要素の節がないので、機能部品が「2.」になります。</td></tr>
+    <tr><th>「1. 判断の手順」の中の<br>「Step 0」〜「Step 5」</th><td>規則（手順書）の手順の番号です。ツールが規則のどこまで進んだかを示します。下の表のとおりです。</td></tr>
+  </table>
+  <p>「判断の手順」は、入力に規則の手順を当てはめたとき、ツールが何を判断して候補にたどり着いたかを、順に書き出した欄です。候補が出た理由の確認と、入力の見直しに使えます。</p>
+  <table>
+    <tr><th>Step 0</th><td>Gate が Direct（常に作動する）なら、止める仕組みは不要です。Step 5 へ進みます。</td></tr>
+    <tr><th>Step 1</th><td>解除する入力ごとに、入力の種類（プロテアーゼ、光、低分子、膜上の抗原、pH など）を決めます。画面では「解除する入力（トリガー）」の欄です。</td></tr>
+    <tr><th>Step 2</th><td>入力の種類から、OFF 要素（C×D）の候補を、規則の表から求めます。</td></tr>
+    <tr><th>Step 3</th><td>入力が複数あるときは、候補を組み合わせます。</td></tr>
+    <tr><th>Step 4</th><td>候補から1つを選びます。これは設計者の判断です。「既定」は、過去の事例で最も多かった候補で、選ぶ目安にすぎません。</td></tr>
+    <tr><th>Step 5</th><td>機能部品（A）を、Actuator の種類から決めます。</td></tr>
+    <tr><th>Step 6</th><td>設計目標の種類（E）を、選んだ OFF 要素から決めます。</td></tr>
+  </table>
+  <p class="note">「判断の手順」では、Step 2 と Step 3 が1行にまとまることがあります。また、画面の入力欄は Step 0、1、5 の入力にあたります。</p>
+</article>
+
+<article id="inputs">
+  <h2>3. 入力の項目（画面の左側）</h2>
+  <p>入力するのは、要件の側の事実だけです。「覆いで止める」「分割して止める」のような実装方法は入力にしません。右に出る候補から、設計者が選びます。</p>
+
+  <h3 id="gate">Gate（許可条件）の種類</h3>
+  <p>分子が、どんな条件で作動するかの型です。</p>
+  <table>
+    <tr><th>Direct</th><td>常に作動します。OFF 状態がなく、止める仕組みは要りません。</td></tr>
+    <tr><th>Conditional Unlock</th><td>普段は止まっていて、条件が揃うと解除されます。</td></tr>
+    <tr><th>AND-like</th><td>複数の入力が揃ったときだけ作動します。</td></tr>
+    <tr><th>OR-like</th><td>独立した結合腕のどれでも作動します。OFF 状態を作り込んでいなければ、Direct と同じく止める仕組みはありません（方向が none のとき）。</td></tr>
+    <tr><th>NOT-like</th><td>入力があると、機能が失われます。</td></tr>
+    <tr><th>Threshold</th><td>抗原の密度など、量が閾値を超えたときに作動します。</td></tr>
+  </table>
+
+  <h3 id="direction">方向</h3>
+  <table>
+    <tr><th>on</th><td>入力があると、機能が解除されます。</td></tr>
+    <tr><th>off</th><td>入力があると、機能が失われます（NOT-like）。</td></tr>
+    <tr><th>none</th><td>設計された OFF 状態がありません（Direct）。</td></tr>
+  </table>
+  <p class="note">Gate を選ぶと、方向は自動で合わせます（Direct なら none、NOT-like と Threshold なら off）。</p>
+
+  <h3 id="trigger">解除する入力（トリガー）</h3>
+  <p>止まっている機能を解除する入力の種類です。入力が複数あるときは、「＋ 入力を追加」で、入力の数だけ並べます。</p>
+  <table>
+    <tr><th>プロテアーゼ</th><td>プロテアーゼの活性。共有結合を切ります。</td></tr>
+    <tr><th>化学的な切断</th><td>還元、低酸素、酸などの条件で切れる共有結合。</td></tr>
+    <tr><th>光による切断</th><td>光で切れる結合、または光で外れる保護基。</td></tr>
+    <tr><th>キナーゼ（リン酸化）</th><td>キナーゼによるリン酸化。</td></tr>
+    <tr><th>2つの部品を会合させる低分子</th><td>2つのタンパク質部品を橋渡しして会合させる低分子（rapamycin、植物ホルモンなど）。</td></tr>
+    <tr><th>光で会合する部品</th><td>光で二量体化する部品。</td></tr>
+    <tr><th>光で構造が動く部品</th><td>LOV2 など、光で構造が動く部品を、分子に挿入したもの。</td></tr>
+    <tr><th>空洞に入る低分子</th><td>変異で作った空洞に入り、折りたたみや界面を回復させる低分子。橋渡しではありません。</td></tr>
+    <tr><th>結合界面に入る低分子</th><td>抗体と抗原などの結合界面に入って、結合を可能にする低分子（ATP など）。</td></tr>
+    <tr><th>短いペプチドモチーフ</th><td>短いペプチド、コイルドコイルペプチド、カルモジュリン結合ペプチドなど、アロステリックな部品（結合で構造が動く部品）に作用するもの。</td></tr>
+    <tr><th>設計した key</th><td>設計したタンパク質・ペプチドが、分子内の拘束部分（latch）を競合で置換するもの。</td></tr>
+    <tr><th>環境条件</th><td>pH、イオン、温度など、結合界面の親和性を直接変える条件。</td></tr>
+    <tr><th>標的細胞表面の抗原</th><td>標的細胞の表面にあり、結合ドメインが認識する抗原。</td></tr>
+    <tr><th>局在マーカー</th><td>隣接する細胞や組織の目印（FAP など）で、アンカーとして使うもの。</td></tr>
+    <tr><th>量の閾値</th><td>抗原の密度や濃度など、量の閾値（Gate が Threshold のとき）。</td></tr>
+    <tr><th>可溶性タンパク質</th><td>上のどれにも当たらない、可溶性タンパク質の入力。</td></tr>
+    <tr><th>低分子による局在の移行</th><td>低分子で、部品を核などの別の区画へ移すもの。</td></tr>
+  </table>
+
+  <h3 id="clustering">機能部品が、受容体のクラスター化（多価の提示）を要する</h3>
+  <p>機能部品が作用する受容体が、複数の分子が寄り集まる（クラスター化する）ことで活性化するかどうかです。TNF 受容体ファミリー（4-1BB、CD40、DR5 など）のアゴニストは「要する」にあたります。文献に書かれていなければ、「要さない」とします。実装方法の選択とは関係がなく、受容体の性質で決まります。</p>
+  <p>この項目は、膜上の抗原が1つの場合と、局在マーカーの場合の候補を分けます。</p>
+
+  <h3 id="actuator">Actuator（最終的な作用）の種類</h3>
+  <p>分子が最終的に引き起こす作用です。機能部品（A）を決めるのに使います。</p>
+  <table>
+    <tr><th>Neutralization</th><td>標的の働きを抑える（中和する）作用。</td></tr>
+    <tr><th>T-cell recruitment/killing</th><td>T 細胞を呼び込み、標的細胞を殺傷させる作用。</td></tr>
+    <tr><th>Receptor signal modulation</th><td>受容体のシグナルを調節する作用。</td></tr>
+    <tr><th>Enzymatic activity</th><td>酵素としての触媒作用。</td></tr>
+    <tr><th>Fc effector function</th><td>Fc による免疫作用（FcγR や補体との相互作用）。</td></tr>
+    <tr><th>Gene expression control</th><td>遺伝子の発現を制御する作用。</td></tr>
+  </table>
+</article>
+
+<article id="off">
+  <h2>4. OFF 要素（C×D）</h2>
+  <p>機能を止める仕組みを、<b>C</b>（なぜ機能が止まっているか）と <b>D</b>（入力が、その停止をどう解除するか）の組で書きます。たとえば「C1×D1」は、「機能面を覆いで隠していて（C1）、共有結合を切って解除する（D1）」という意味です。画面では、候補のカードに「C1xD1」のように出ます。</p>
+  <div class="box">「既定」の札は、過去の事例で最も多かった候補を示します。正解という意味ではありません。使える部品、leak（解除前の漏れた作動）の少なさ、分子の大きさ、設計の難しさなどを見て、設計者が選びます。</div>
+
+  <h3 id="c">C: 機能が止まっている理由</h3>
+  <table>
+    <tr><th id="C0">C0</th><td>止める仕組みがない（常に作動する）。</td></tr>
+    <tr><th id="C1">C1 覆い</th><td>名指しできる別の要素（ペプチド、ドメイン、ポリマー、分子内で保持された latch）が、機能面を覆っている。</td></tr>
+    <tr><th id="C2">C2 欠如</th><td>機能を担う単位が、分割した部品でできていて、組み上がっていない。</td></tr>
+    <tr><th id="C3">C3 構造の不適合</th><td>覆う要素は名指しできず、分子の構造そのものが、機能のない形（閉じた、歪んだなど）をとっている。</td></tr>
+    <tr><th id="C4">C4 結合の量的不足</th><td>構造は機能に適合するが、単独の結合が、機能に足りるほど強く・長くない。</td></tr>
+    <tr><th id="C5">C5 提示の量的不足</th><td>機能部品はあるが、受容体をクラスター化できる量・並びになっていない。</td></tr>
+    <tr><th id="C6">C6 局在の隔離</th><td>機能部品が、機能できない区画（核の外など）にある。</td></tr>
+  </table>
+  <p class="note">迷いやすい境界: C1 は覆いを「ここからここまで」と名指しできるもの、C3 は名指しできないものです。C2 は部品が分かれていて組み上がっていないもの、C5 は単位は存在して量だけが足りないものです。</p>
+
+  <h3 id="d">D: 解除の作用</h3>
+  <table>
+    <tr><th id="D1">D1 切断・修飾</th><td>共有結合を変える（切断、リン酸化など）。</td></tr>
+    <tr><th id="D2">D2 橋渡し</th><td>入力の分子自身が、2つの部品に結合して会合させる。</td></tr>
+    <tr><th id="D3">D3 置換</th><td>入力が、保持されている部品と競合して追い出す。</td></tr>
+    <tr><th id="D4">D4 再配置</th><td>入力の結合で、保持はそのままに、分子の構造が変わる。</td></tr>
+    <tr><th id="D5">D5 係留・濃縮</th><td>入力（細胞表面の抗原など）が、部品を保持して濃縮する。会合は、部品どうしが自発的に行う。</td></tr>
+    <tr><th id="D6">D6 界面エネルギーの直接変化</th><td>pH やイオンなどが、結合界面のエネルギーを直接変える。別の構造の動きを経ない。</td></tr>
+    <tr><th id="D7">D7 移行</th><td>入力が、部品を別の区画へ移す（核移行など）。</td></tr>
+  </table>
+  <p class="note">迷いやすい境界: D2 は入力自身が両方の部品に結合するもの、D5 は入力が保持するだけで、部品どうしは自発的に会合するものです。D3 は競合で追い出すもの、D4 は構造だけが変わるものです。</p>
+
+  <h3 id="not">「NOT:D3」のような表記</h3>
+  <p>方向が off（入力で機能が失われる）のときは、C がなく、「入力が機能を失わせる作用」だけを、D の記号の前に「NOT:」を付けて書きます。</p>
+</article>
+
+<article id="a">
+  <h2>5. 機能部品（A）</h2>
+  <p>機能を担う部分に、どの種類の部品を使うかです。Actuator の種類ごとに、過去の事例で最も多かった種類を出します。画面の「事例 N 件」は、その種類の事例数です。既定がずれるときは、機能で決めます。</p>
+  <table>
+    <tr><th>A1</th><td>結合を目的として設計・選択した足場（Fab、scFv、VHH、DARPin など。アゴニスト抗体を含む）。</td></tr>
+    <tr><th>A2</th><td>天然リガンド・サイトカイン由来で、受容体を活性化するもの。</td></tr>
+    <tr><th>A3</th><td>触媒（酵素）。</td></tr>
+    <tr><th>A4</th><td>Fc による、FcγR・補体・FcRn との相互作用。</td></tr>
+    <tr><th>A5</th><td>核酸への作用（転写因子、リコンビナーゼなど）。</td></tr>
+    <tr><th>A6</th><td>細胞内シグナル伝達の成分。</td></tr>
+    <tr><th>A7</th><td>その他（毒素のペイロードなど）。</td></tr>
+  </table>
+  <p class="note">A6 と A7 は、Actuator の既定には現れませんが、分類としては存在します。</p>
+</article>
+
+<article id="e">
+  <h2>6. 設計目標の種類（E）</h2>
+  <p>選んだ OFF 要素を作るときに、調整すべき量の種類です。「何を調整するか」だけが決まり、値（Kd をいくつにするかなど）は決まりません。値は、探索（F）と検証（G）で決めます。</p>
+  <table>
+    <tr><th>E1</th><td>単体の結合エネルギー（Kd など）。</td></tr>
+    <tr><th>E2</th><td>会合の強さ、結合価。</td></tr>
+    <tr><th>E3</th><td>競合する2つの状態の窓。</td></tr>
+    <tr><th>E4</th><td>遮蔽力と、解除後の回復のバランス。</td></tr>
+  </table>
+  <p class="note">E の表は、事例で検証していません。C6 など、表にない組は「未整理」と出ます。</p>
+</article>
+
+<article id="parts">
+  <h2>7. 必要な部品の種類（提案中）</h2>
+  <p>画面の「5. 必要な部品の種類」は、選んだ OFF 要素の C と D を、それぞれどんな部品が担うかを、定義から機械的に引いた表示です。<code>part_type</code>（部品の種類）の名前で出ます。decision 0091 の提案で、まだ採択されていません。規則 v2.3 の出力ではありません。</p>
+  <p>「導出表にない組」と出るときは、その C×D について、部品の種類を決めていません（C2×D4 など）。</p>
+</article>
+
+<article id="memo">
+  <h2>8. 立案メモと結果の読み方</h2>
+  <p>「立案メモ」は、入力と選んだ候補をまとめた文章です。「コピー」で複製できます。メモの最後の「未決定」は、このツールでは決まらない項目です。</p>
+  <p>画面の下の「この結果の読み方」にある数字は、次のとおりです。</p>
+  <ul>
+    <li>「253件で全件的中」は、事例に合わせて規則を直したあとの値です。未知の事例への性能ではありません。</li>
+    <li>規則 v2.0 を凍結して、新しい事例（Gate があるもの72件）に当てた的中は71%です。これが、未知の事例への現時点の見積もりです。</li>
+    <li>v2.3 を採用したあとの新しい事例では、v2.3 の的中は低く、v2.2 と変わりませんでした。</li>
+  </ul>
+</article>
+
+<article id="example">
+  <h2>9. 使用例</h2>
+  <p><b>腫瘍のプロテアーゼがあるときだけ作動する抗体（Probody 型）。</b></p>
+  <pre>Gate = Conditional Unlock、方向 = on
+入力 = プロテアーゼ ×1
+→ OFF 要素の候補: C1xD1（既定）／ C6xD1 ／ C3xD1
+→ 選ぶ: C1xD1（結合部位をペプチドで覆い、プロテアーゼで切る）
+→ 機能部品: A1（結合を目的にした足場。Actuator が結合を目的にする作用なら、A1 が出る）
+→ 設計目標の種類: E4（覆う力と、切断後の回復のバランス）</pre>
+  <p><b>常に作動する抗 TNF 抗体。</b> Gate を Direct にします。OFF 要素は C0（なし）で、機能部品（A）だけが出ます。</p>
+  <p class="note">手順書にある例は <code>docs/protein_architecture_procedure.md</code> の「手順の例」、入門は <code>docs/rules_overview_ja.md</code> にあります。</p>
+</article>
+</main>
+</body>
+</html>
