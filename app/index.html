@@ -152,7 +152,7 @@ function render() {
     const text = summary(input, r, sel);
     h += `<div class="row" style="margin-top:20px"><h2 style="margin:0">立案メモ</h2><button class="primary" id="copy" type="button">コピー</button></div><pre id="memo">${esc(text)}</pre>`;
   }
-  h += `<div class="lim"><b>この結果の読み方。</b>規則 v2.3（v2.2 に、光で OFF になる向きを追加。変更後の新しい事例で 5/5）の「253件で全件的中」は、事例に合わせて規則を直した結果で、未知の事例への性能ではありません。規則 v2.0 を凍結して新しい事例（Gate があるもの72件）で試した的中は 71% です。v2.3 を採用したあとの新しい事例（round 7 の 3 件、round 7b の 3 件）では、v2.3 の的中は 0/3 と 0/3 で、v2.2 と同じでした（変更に当たる事例がなかったため）。round 9 の 4 件も、v2.3 はすべて外れました。v2.4・v2.5 は、独立した事例が足りず保留で、このツールには入れていません。E の表は事例で検証していません。形式（B）、探索（F）、検証（G）、設計目標の値は、このツールでは決まりません。入力のトリガーの種類を決める注釈は人間の判断で、C1 と C3 などの境界は注釈者の間でも割れました（詳しくは <code>docs/design_system/v2/vocabulary_v2.md</code>）。</div>`;
+  h += `<div class="lim"><b>この結果の読み方。</b>規則 v2.3（v2.2 に、光で OFF になる向きを追加）の「253件で全件的中」は、事例に合わせて規則を直した結果で、未知の事例への性能ではありません。規則 v2.0 を凍結して新しい事例（Gate があるもの72件）で試した的中は 71% です。v2.3 を採用したあとの新しい事例（round 7 の 3 件、round 7b の 3 件）では、v2.3 の的中は 0/3 と 0/3 で、v2.2 と同じでした（変更に当たる事例がなかったため）。round 9 の 4 件も、v2.3 はすべて外れました。v2.4・v2.5 は、独立した事例が足りず保留で、このツールには入れていません。E の表は事例で検証していません。形式（B）、探索（F）、検証（G）、設計目標の値は、このツールでは決まりません。入力のトリガーの種類を決める注釈は人間の判断で、C1 と C3 などの境界は注釈者の間でも割れました（詳しくは <code>docs/design_system/v2/vocabulary_v2.md</code>）。</div>`;
   $("out").innerHTML = h;
   document.querySelectorAll("input[name=cand]").forEach((el) => el.onchange = () => { state.selected = +el.value; render(); });
   const cp = $("copy"); if (cp) cp.onclick = () => navigator.clipboard.writeText($("memo").textContent).then(() => { cp.textContent = "コピーしました"; setTimeout(() => cp.textContent = "コピー", 1500); });
